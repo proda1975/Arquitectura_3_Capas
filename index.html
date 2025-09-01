@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de Tres Capas - GitHub Pages</title>
+    <meta name="description" content="Diagrama de una aplicación de tres capas con presentación, lógica de negocio y acceso a datos">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        .github-info {
+            background: #f1f8fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: left;
+            max-width: 600px;
+            margin: 15px auto 0;
+        }
+        
+        .github-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .github-info ul {
+            list-style-type: none;
+            padding: 10px;
+        }
+        
+        .github-info li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .github-info li:before {
+            content: "•";
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        .layer {
+            width: 90%;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .presentation {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+        }
+        
+        .business {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .data {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .layer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .layer-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .layer-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .layer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .layer-description {
+            flex: 1;
+            padding-right: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .layer-components {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .component-list {
+            list-style-type: none;
+        }
+        
+        .component-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+        }
+        
+        .component-list li:before {
+            content: "•";
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .arrows {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .arrow {
+            font-size: 2rem;
+            color: #7f8c8d;
+            margin: 5px 0;
+        }
+        
+        .connections {
+            display: flex;
+            justify-content: space-around;
+            width: 90%;
+            margin: 30px 0;
+        }
+        
+        .connection {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 30%;
+        }
+        
+        .connection-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .connection-description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        @media (max-width: 768px) {
+            .layer-content {
+                flex-direction: column;
+            }
+            
+            .layer-description {
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .connections {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .connection {
+                width: 90%;
+                margin-bottom: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Arquitectura de Tres Capas</h1>
+        <p class="subtitle">Diagrama que representa la estructura típica de una aplicación moderna de tres capas y cómo interactúan entre sí</p>
+        
+        <div class="github-info">
+            <h3>📁 Publicado en GitHub Pages</h3>
+            <ul>
+                <li>Este gráfico está optimizado para GitHub Pages</li>
+                <li>Nombre el archivo: <code>index.html</code></li>
+                <li>Aloja este código en tu repositorio de GitHub</li>
+                <li>Habilita GitHub Pages en la configuración de tu repositorio</li>
+            </ul>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="layer presentation">
+            <div class="layer-header">
+                <div class="layer-icon">🖥️</div>
+                <h2 class="layer-title">Capa de Presentación</h2>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    Interfaz de usuario que interactúa directamente con el usuario final. Recibe las entradas y muestra los resultados de las operaciones.
+                </div>
+                <div class="layer-components">
+                    <ul class="component-list">
+                        <li>Interfaz de usuario (UI)</li>
+                        <li>Componentes visuales</li>
+                        <li>Formularios y controles</li>
+                        <li>Navegación</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="arrows">
+            <div class="arrow">⬇️</div>
+            <div class="arrow">⬆️</div>
+        </div>
+        
+        <div class="layer business">
+            <div class="layer-header">
+                <div class="layer-icon">⚙️</div>
+                <h2 class="layer-title">Capa de Lógica de Negocio</h2>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    Contiene la lógica de la aplicación, reglas de negocio, cálculos y procesamiento de datos. Actúa como intermediario entre la presentación y los datos.
+                </div>
+                <div class="layer-components">
+                    <ul class="component-list">
+                        <li>Reglas de negocio</li>
+                        <li>Procesamiento</li>
+                        <li>Validaciones</li>
+                        <li>Servicios</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="arrows">
+            <div class="arrow">⬇️</div>
+            <div class="arrow">⬆️</div>
+        </div>
+        
+        <div class="layer data">
+            <div class="layer-header">
+                <div class="layer-icon">💾</div>
+                <h2 class="layer-title">Capa de Acceso a Datos</h2>
+            </div>
+            <div class="layer-content">
+                <div class="layer-description">
+                    Gestiona el almacenamiento y recuperación de datos desde diferentes fuentes como bases de datos, APIs externas o sistemas de archivos.
+                </div>
+                <div class="layer-components">
+                    <ul class="component-list">
+                        <li>Bases de datos</li>
+                        <li>APIs externas</li>
+                        <li>Almacenamiento</li>
+                        <li>Recuperación</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="connections">
+            <div class="connection">
+                <div class="connection-title">Comunicación</div>
+                <div class="connection-description">Las capas se comunican a través de interfaces bien definidas, generalmente mediante APIs o servicios.</div>
+            </div>
+            <div class="connection">
+                <div class="connection-title">Ventajas</div>
+                <div class="connection-description">Escalabilidad, mantenimiento más sencillo, y separación de responsabilidades entre componentes.</div>
+            </div>
+            <div class="connection">
+                <div class="connection-title">Seguridad</div>
+                <div class="connection-description">Cada capa puede implementar sus propias medidas de seguridad y validaciones.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Creado para GitHub Pages | Arquitectura de Tres Capas</p>
+    </footer>
+
+    <script>
+        // Efecto de aparición gradual de las capas al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            const layers = document.querySelectorAll('.layer');
+            const arrows = document.querySelectorAll('.arrows');
+            const connections = document.querySelectorAll('.connection');
+            
+            // Función para mostrar elementos con animación
+            function showElements(elements, delay) {
+                elements.forEach((element, index) => {
+                    setTimeout(() => {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }, delay * (index + 1));
+                });
+            }
+            
+            // Configurar opacidad inicial y transformaciones
+            layers.forEach(layer => {
+                layer.style.opacity = 0;
+                layer.style.transform = 'translateY(20px)';
+                layer.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            arrows.forEach(arrow => {
+                arrow.style.opacity = 0;
+                arrow.style.transition = 'opacity 0.8s ease';
+            });
+            
+            connections.forEach(connection => {
+                connection.style.opacity = 0;
+                connection.style.transform = 'translateY(20px)';
+                connection.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            // Mostrar elementos con retraso
+            setTimeout(() => {
+                showElements(layers, 300);
+                
+                setTimeout(() => {
+                    showElements(arrows, 200);
+                    
+                    setTimeout(() => {
+                        showElements(connections, 200);
+                    }, 600);
+                }, 600);
+            }, 300);
+        });
+    </script>
+</body>
+</html>
